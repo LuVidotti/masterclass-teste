@@ -1,0 +1,45 @@
+{
+  "events": [
+    {
+      "type": "edit",
+      "path": "hero.tag",
+      "oldValue": "EVENTO EXCLUSIVO",
+      "newValue": "EVENTOoo EXCLUSIVO",
+      "id": "edit_1767961582291",
+      "timestamp": "2026-01-09T12:26:22.291Z"
+    },
+    {
+      "type": "link-edit",
+      "path": "cta.link",
+      "oldValue": "https://inscricao.exemplo.com",
+      "newValue": "https://inscricaoo.exemplo.com",
+      "id": "edit_1767961588860",
+      "timestamp": "2026-01-09T12:26:28.860Z"
+    },
+    {
+      "type": "link-edit",
+      "path": "cta.link",
+      "oldValue": "https://inscricaoo.exemplo.com",
+      "newValue": "https://inscricaoo.exemplo.com",
+      "id": "edit_1767961591223",
+      "timestamp": "2026-01-09T12:26:31.223Z"
+    },
+    {
+      "type": "edit",
+      "path": "hero.tag",
+      "oldValue": "EVENTOoo EXCLUSIVO",
+      "newValue": "EVENTO EXCLUSIVO",
+      "id": "edit_1767961611294",
+      "timestamp": "2026-01-09T12:26:51.294Z"
+    },
+    {
+      "type": "link-edit",
+      "path": "cta.link",
+      "oldValue": "https://inscricaoo.exemplo.com",
+      "newValue": "https://inscricao.exemplo.com",
+      "id": "edit_1767961616191",
+      "timestamp": "2026-01-09T12:26:56.191Z"
+    }
+  ],
+  "totalEdits": 5
+}

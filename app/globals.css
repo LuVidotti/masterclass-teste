@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* Tailwind v4: defina tokens de fonte via @theme */
+@theme {
+	--font-playfair: var(--font-playfair);
+	--font-inter: var(--font-inter);
+}
+
+/* Classes auxiliares para garantir aplicação das fontes */
+.font-playfair {
+	font-family: var(--font-playfair);
+}
+.font-inter {
+	font-family: var(--font-inter);
+}
+
+/* ===================================
+   EDIT MODE STYLES
+   =================================== */
+
+/* Edit toolbar animation */
+.edit-toolbar {
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		transform: translateY(-100%);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+/* Edit mode indicator */
+body.edit-mode {
+	padding-top: 60px;
+}
+
+body.edit-mode::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #7c3aed, #f59e0b, #7c3aed);
+	background-size: 200% 100%;
+	animation: shimmer 2s infinite;
+	z-index: 9999;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Editable element highlights */
+.editable-highlight {
+	position: relative;
+	transition: all 0.2s ease;
+}
+
+.editable-highlight:hover {
+	background-color: rgba(250, 204, 21, 0.1);
+	outline: 2px dashed rgba(250, 204, 21, 0.5);
+	outline-offset: 2px;
+}
+
+/* Edit menu slide animation */
+.edit-menu-slide {
+	animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+	from {
+		transform: translateX(100%);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+/* Modal animations */
+.modal-backdrop {
+	animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+	animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes scaleIn {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Saving indicator */
+.saving-indicator {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	background: #7c3aed;
+	color: white;
+	padding: 12px 20px;
+	border-radius: 8px;
+	font-weight: 500;
+	box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+	animation: pulse 1s infinite;
+	z-index: 9999;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.7;
+	}
+}
+
+/* Toast notifications */
+.toast {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	padding: 16px 24px;
+	border-radius: 8px;
+	font-weight: 500;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	animation: slideUp 0.3s ease-out, fadeOut 0.3s ease-out 2.7s;
+	z-index: 9999;
+}
+
+.toast-success {
+	background: #10b981;
+	color: white;
+}
+
+.toast-error {
+	background: #ef4444;
+	color: white;
+}
+
+.toast-warning {
+	background: #f59e0b;
+	color: white;
+}
+
+@keyframes slideUp {
+	from {
+		transform: translateY(100%);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+/* Color picker input styling */
+input[type="color"] {
+	-webkit-appearance: none;
+	appearance: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+	border: none;
+	border-radius: 4px;
+}
+
+/* Scrollbar styling for edit panels */
+.edit-panel-scroll::-webkit-scrollbar {
+	width: 6px;
+}
+
+.edit-panel-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.edit-panel-scroll::-webkit-scrollbar-thumb {
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 3px;
+}
+
+.edit-panel-scroll::-webkit-scrollbar-thumb:hover {
+	background: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode scrollbar */
+.dark .edit-panel-scroll::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.dark .edit-panel-scroll::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+/* Image upload drag state */
+.image-upload-active {
+	border-color: #3b82f6 !important;
+	background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Reset button confirmation animation */
+.reset-confirm {
+	animation: shake 0.5s ease-out;
+}
+
+@keyframes shake {
+	0%, 100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-5px);
+	}
+	75% {
+		transform: translateX(5px);
+	}
+}
+
